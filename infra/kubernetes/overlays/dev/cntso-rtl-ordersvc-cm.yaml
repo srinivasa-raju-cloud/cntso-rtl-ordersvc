@@ -1,0 +1,18 @@
+# ============================================================
+# Resource : ConfigMap — dev overlay
+# Name     : cntso-rtl-ordersvc-cm
+# File     : cntso-rtl-ordersvc-cm.yaml
+# ============================================================
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cntso-rtl-ordersvc-cm
+  namespace: cntso-rtl
+  labels:
+    app.kubernetes.io/name: cntso-rtl-ordersvc
+    env: dev
+data:
+  SPRING_PROFILE:               "dev"
+  SERVER_PORT:                  "8080"
+  APP_ENV:                      "development"
+  LOGGING_LEVEL_COM_CONTOSO:    "DEBUG"

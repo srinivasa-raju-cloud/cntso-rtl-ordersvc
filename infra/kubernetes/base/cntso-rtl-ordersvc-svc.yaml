@@ -1,0 +1,22 @@
+# ============================================================
+# Resource : Service
+# Name     : cntso-rtl-ordersvc-svc
+# File     : cntso-rtl-ordersvc-svc.yaml
+# ============================================================
+apiVersion: v1
+kind: Service
+metadata:
+  name: cntso-rtl-ordersvc-svc
+  namespace: cntso-rtl
+  labels:
+    app.kubernetes.io/name:      cntso-rtl-ordersvc
+    app.kubernetes.io/component: api
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: cntso-rtl-ordersvc
+  ports:
+    - name:       http
+      port:       8080
+      targetPort: 8080
+      protocol:   TCP

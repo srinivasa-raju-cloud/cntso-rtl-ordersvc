@@ -1,0 +1,109 @@
+# ============================================================
+# cntso-rtl-ordersvc  –  Application Configuration
+# Profiles: default | dev | stg | prd
+# ============================================================
+spring:
+  application:
+    name: cntso-rtl-ordersvc
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+  compression:
+    enabled: true
+  shutdown: graceful
+
+# ── Actuator (Kubernetes probes + Prometheus) ─────────────
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true
+        # Exposes:
+        #   /actuator/health/liveness   → livenessProbe
+        #   /actuator/health/readiness  → readinessProbe
+  info:
+    env:
+      enabled: true
+    build:
+      enabled: true
+
+# ── OpenAPI / Swagger ─────────────────────────────────────
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+    tags-sorter: alpha
+
+# ── /actuator/info payload ────────────────────────────────
+info:
+  app:
+    service-name:  cntso-rtl-ordersvc
+    display-name:  "Contoso Retail – Order Management Service"
+    version:       "@project.version@"
+    team:          cntso-rtl-platform-engineering
+    on-call-email: platform-support@contoso.com
+
+# ── Logging ───────────────────────────────────────────────
+logging:
+  level:
+    com.contoso.retail: INFO
+    org.springframework.web: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level [traceId=%X{traceId}] %logger{36} - %msg%n"
+
+---
+# ════════════════════════════════════════
+# PROFILE: dev
+# ════════════════════════════════════════
+spring:
+  config:
+    activate:
+      on-profile: dev
+  application:
+    name: cntso-rtl-ordersvc-dev
+
+logging:
+  level:
+    com.contoso.retail: DEBUG
+    org.springframework.web: DEBUG
+
+---
+# ════════════════════════════════════════
+# PROFILE: stg
+# ════════════════════════════════════════
+spring:
+  config:
+    activate:
+      on-profile: stg
+  application:
+    name: cntso-rtl-ordersvc-stg
+
+---
+# ════════════════════════════════════════
+# PROFILE: prd
+# ════════════════════════════════════════
+spring:
+  config:
+    activate:
+      on-profile: prd
+  application:
+    name: cntso-rtl-ordersvc-prd
+
+logging:
+  level:
+    com.contoso.retail: WARN
+    org.springframework.web: ERROR

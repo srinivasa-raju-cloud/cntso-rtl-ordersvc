@@ -1,0 +1,17 @@
+# ============================================================
+# Resource   : Namespace
+# Name       : cntso-rtl
+# Convention : {org}-{domain}
+# File name  : cntso-rtl-ordersvc-ns.yaml
+#              {org}-{domain}-{service}-{kind}.yaml
+# ============================================================
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cntso-rtl
+  labels:
+    app.kubernetes.io/managed-by: azure-devops
+    app.kubernetes.io/part-of:    cntso-rtl-platform
+    team:                         cntso-rtl-platform-engineering
+    cost-center:                  rtl-platform
+    env:                          shared
